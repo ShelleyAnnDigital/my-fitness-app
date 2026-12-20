@@ -2039,6 +2039,7 @@ async function exportData(){
  try{toast("Preparing backup…");const o={app:"my-fitness",version:1,exported:new Date().toISOString(),settings:S.settings,active:S.active,photoFiles:{}};for(const k of COLS)o[k]=S[k];
   const ids=new Set();Object.values(S.photos).forEach(w=>POSES.forEach(([p])=>w[p]&&ids.add(w[p])));
   for(const id of ids){const bl=await idbDo("readonly",s=>s.get(id));if(bl)o.photoFiles[id]=await b2d(bl)}
+  if(window.FitnessAndroid){FitnessAndroid.saveBackup("my-fitness-backup-"+today()+".json",JSON.stringify(o));return}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="my-fitness-backup-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Backup saved to your downloads")
  }catch(e){toast("Couldn't make the backup. Try again.")}}
 $("#importInput").addEventListener("change",async e=>{
